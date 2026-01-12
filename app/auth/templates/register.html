@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<ul class="flashes">
+    {% for category, message in messages %}
+    <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endwith %}
+
+<form action="{{ url_for('auth.register') }}" method="post">
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username" class="textbox" required/><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password" class="textbox" required/><br><br>
+
+    <button type="submit" class="btn">Register</button>
+</form>
+
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+{% endblock %}

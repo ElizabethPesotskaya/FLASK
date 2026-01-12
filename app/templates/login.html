@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<form action="{{ url_for('auth.login') }}" method="post">
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username" class="textbox" required><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password" class="textbox" required><br><br>
+
+    <button type="submit" class="btn">Login</button>
+</form>
+
+
+<p class="bottom">
+    Don't have an account?
+    <a class="bottom" href="{{ url_for('auth.register') }}">Sign Up here</a>
+</p>
+{% endblock %}
