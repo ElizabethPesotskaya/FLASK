@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}"/>
+</head>
+<body>
+<nav>
+    <!-- ссылки на survey blueprint -->
+    <a href="{{ url_for('survey.index') }}">All Surveys</a>
+    <a href="{{ url_for('survey.create_survey') }}">Create Survey</a>
+
+    <!-- ссылки на auth blueprint -->
+    {% if session.get('loggedin') %}
+    <a href="{{ url_for('auth.logout') }}">LogOut</a>
+    Hello, {{ session['user_name'] }}
+    {% else %}
+    <a href="{{ url_for('auth.login') }}">LogIn</a>
+    {% endif %}
+</nav>
+
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="flashes">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+</body>
+</html>
